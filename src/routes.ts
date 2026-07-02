@@ -4,6 +4,9 @@ export const router = new Router({
   Home: '/',
   Search: '/search',
 
+  // Semi → PDS session handoff landing (rice redirects here with a one-time ticket).
+  SemiCallback: '/semi-callback',
+
   Hall: '/hall',
   HallNodeList: '/hall/nodes',
   HallDocList: '/hall/documents',

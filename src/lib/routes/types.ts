@@ -56,6 +56,7 @@ export type CommonNavigatorParams = {
   AboutSettings: undefined
   AppIconSettings: undefined
   Search: {q?: string}
+  SemiCallback: {ticket?: string}
 
   Hall: undefined
   HallNodeList: undefined
