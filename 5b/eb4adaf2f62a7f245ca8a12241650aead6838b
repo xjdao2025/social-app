@@ -1,0 +1,27 @@
+src/Navigation.tsx
+  s_c7c294ddcc30bc::t_9c80ff4e296cba 566-570
+  s_c7c294ddcc30bc::t_7976340e2ea95a 72
+src/routes.ts
+  s_c7c294ddcc30bc::t_d73af8a9a28b0c 7-9
+src/screens/SemiCallback/index.tsx
+  s_c7c294ddcc30bc::t_903b7f51250cab 3
+  s_c7c294ddcc30bc::t_c457c7e1a2b65d 1-2,4-134
+src/lib/routes/types.ts
+  s_c7c294ddcc30bc::t_09aa62d813175f 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.8",
+  "base_commit_sha": "5beb4adaf2f62a7f245ca8a12241650aead6838b",
+  "prompts": {},
+  "sessions": {
+    "s_c7c294ddcc30bc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4902de79-d943-413e-b8b7-c5a851e32947",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "jiangplus <jiang.plus.times@gmail.com>"
+    }
+  }
+}
