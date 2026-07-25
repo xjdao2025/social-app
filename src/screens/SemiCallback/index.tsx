@@ -6,6 +6,7 @@ import {
   type AllNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
+import {RICE_SERVICE} from '#/lib/constants'
 import {logger} from '#/logger'
 import {type SessionAccount, useSession, useSessionApi} from '#/state/session'
 import {atoms as a, useTheme} from '#/alf'
@@ -15,7 +16,12 @@ import {Text} from '#/components/Typography'
 // rice (the Semi↔PDS bridge) mints a PDS session server-side and redirects the
 // browser here with a one-time ticket. We redeem it once for the session
 // tokens, install them, and land the user logged in.
-const RICE_SESSION_ENDPOINT = 'https://rice.together.li/session'
+const RICE_SESSION_ENDPOINT = `${RICE_SERVICE}/session`
+
+// Tickets are single-use server-side; a second fetch for the same ticket
+// (remount, effect re-run) would 404 and flash the error state even though
+// the first redemption succeeded. Module-level so it survives remounts.
+const redeemedTickets = new Set<string>()
 
 type Props = NativeStackScreenProps<AllNavigatorParams, 'SemiCallback'>
 
@@ -44,6 +50,10 @@ const SemiCallback = ({navigation, route}: Props) => {
         setPhase('error')
         return
       }
+      if (redeemedTickets.has(ticket)) {
+        return
+      }
+      redeemedTickets.add(ticket)
       try {
         const res = await fetch(
           `${RICE_SESSION_ENDPOINT}/${encodeURIComponent(ticket)}`,
@@ -69,6 +79,9 @@ const SemiCallback = ({navigation, route}: Props) => {
           handle: data.handle,
           accessJwt: data.accessJwt,
           refreshJwt: data.refreshJwt,
+          // DAO backend token minted by rice ("Bearer <jwt>") — required for
+          // DAO features (任务/商品/发帖); its absence must not block login.
+          daoJwt: typeof data.daoJwt === 'string' ? data.daoJwt : undefined,
           active: true,
         }
 
@@ -120,7 +133,7 @@ const SemiCallback = ({navigation, route}: Props) => {
           <Text
             accessibilityRole="link"
             onPress={() => {
-              window.location.href = 'https://rice.together.li/login'
+              window.location.href = `${RICE_SERVICE}/login`
             }}
             style={[a.text_md, a.font_bold, {color: t.palette.primary_500}]}>
             <Trans>重新登录</Trans>

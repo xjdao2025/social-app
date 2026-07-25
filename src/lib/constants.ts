@@ -28,6 +28,17 @@ export const PRIVACY_PROTOCOL_FILE_URL = `${window.location.origin}/doc/乡建DA
 // 官方联系邮箱
 export const CONTACT_EMAIL = 'xjdaos@126.com'
 
+// rice —— Semi ↔ PDS 的桥接服务。
+// 从当前站点域名推导（xjdao.xyz → rice.xjdao.xyz，together.li → rice.together.li），
+// 这样同一份构建产物换域名部署无需重新编译；需要时用 EXPO_PUBLIC_RICE_URL 覆盖。
+const riceServiceFromOrigin = () => {
+  const parts = window.location.hostname.split('.')
+  const apex = parts.length > 2 ? parts.slice(-2).join('.') : parts.join('.')
+  return `https://rice.${apex}`
+}
+export const RICE_SERVICE =
+  process.env.EXPO_PUBLIC_RICE_URL || riceServiceFromOrigin()
+
 // HACK
 // Yes, this is exactly what it looks like. It's a hard-coded constant
 // reflecting the number of new users in the last week. We don't have

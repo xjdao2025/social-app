@@ -16,7 +16,9 @@ import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useBoolean} from 'ahooks'
 
+import {RICE_SERVICE} from '#/lib/constants'
 import {useRequestNotificationsPermission} from '#/lib/notifications/notifications'
+import {isWeb} from '#/platform/detection'
 import {isNetworkError} from '#/lib/strings/errors'
 import {cleanError} from '#/lib/strings/errors'
 import {createFullHandle} from '#/lib/strings/handles'
@@ -378,6 +380,24 @@ export const LoginForm = ({
           </Button>
         )}
       </View>
+      {isWeb && (
+        <Button
+          testID="semiLoginButton"
+          label={_(msg`使用 Semi 登录`)}
+          accessibilityHint={_(msg`跳转到 Semi 授权页完成登录`)}
+          variant="outline"
+          color="secondary"
+          size="large"
+          onPress={() => {
+            // rice (the Semi↔PDS bridge) runs the OAuth flow and redirects
+            // back to /semi-callback with a one-time session ticket.
+            window.location.href = `${RICE_SERVICE}/login`
+          }}>
+          <ButtonText>
+            <Trans>使用 Semi 登录</Trans>
+          </ButtonText>
+        </Button>
+      )}
     </FormContainer>
   )
 }
