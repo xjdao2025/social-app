@@ -26,10 +26,6 @@ import {Lock_Stroke2_Corner0_Rounded as Lock} from '#/components/icons/Lock'
 import {ShieldCheck_Stroke2_Corner0_Rounded as Shield} from '#/components/icons/Shield'
 import {Ticket_Stroke2_Corner0_Rounded as Ticket} from '#/components/icons/Ticket'
 import {Loader} from '#/components/Loader'
-import useAliyunCaptcha, {
-  ALIYUN_CAPTCHA_ERROR,
-  ALIYUN_CAPTCHA_SCENE_ID,
-} from '#/hooks/useAliyunCaptcha'
 import useSMS from '#/hooks/useSMS'
 import server from '#/server'
 import {BackNextButtons} from '../BackNextButtons'
@@ -84,7 +80,6 @@ export function StepInfo({
     import('react-native-view-shot/src/index')
   }, [])
 
-  const {showCaptcha} = useAliyunCaptcha()
 
   const onNextPress = async () => {
     const inviteCode = inviteCodeValueRef.current
@@ -160,20 +155,6 @@ export function StepInfo({
     const isPhone = isPhoneNumber(email)
     // dispatch({ type: 'setIsLoading', value: true })
 
-    let captchaVerifyParam!: string
-    const sceneId = ALIYUN_CAPTCHA_SCENE_ID.REGISTER
-
-    try {
-      captchaVerifyParam = await showCaptcha(sceneId)
-    } catch (e: any) {
-      if (e === ALIYUN_CAPTCHA_ERROR.USER_CANCELED) return
-
-      return dispatch({
-        type: 'setError',
-        value: e.message || '验证失败',
-      })
-    }
-
     setPresubmitLoading(true)
     const resData = await server.dao(
       'POST /user/pre-register',
@@ -183,9 +164,6 @@ export function StepInfo({
         email: !isPhone ? email : '',
         phoneRegion: '86',
         verifyCode: captchaCode,
-        // @ts-ignore
-        sceneId,
-        captchaVerifyParam,
       },
       {getWholeBizData: true},
     )

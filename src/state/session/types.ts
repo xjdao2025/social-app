@@ -29,8 +29,6 @@ export type SessionApiContext = {
       identifier: string
       password: string
       authFactorToken?: string | undefined
-      sceneId: string
-      captchaVerifyParam: string
     },
     logContext: LogEvents['account:loggedIn']['logContext'],
   ) => Promise<void>
