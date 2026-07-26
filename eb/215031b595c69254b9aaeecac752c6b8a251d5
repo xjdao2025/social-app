@@ -1,0 +1,23 @@
+.dockerignore
+  s_c7c294ddcc30bc::t_1997d6328af85b 1-4,8-13,16-25
+  s_c7c294ddcc30bc::t_e03d772d4be2b8 5-7,14-15
+Dockerfile
+  s_c7c294ddcc30bc::t_44739fe833a8d5 63-68
+  s_c7c294ddcc30bc::t_61057aab7a3adc 1-22,24-27,29,32-38,40-48,60,69-84,86-92,94-105,112-115,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "eb215031b595c69254b9aaeecac752c6b8a251d5",
+  "prompts": {},
+  "sessions": {
+    "s_c7c294ddcc30bc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4902de79-d943-413e-b8b7-c5a851e32947",
+        "model": "claude-opus-5"
+      },
+      "human_author": "jiangplus <jiang.plus.times@gmail.com>"
+    }
+  }
+}
