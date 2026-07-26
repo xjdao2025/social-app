@@ -1,0 +1,25 @@
+# 依赖由 deps 阶段在容器内安装，宿主机的副本不要带进来
+node_modules
+**/node_modules
+
+# 上一次 web 构建的输出目录（bskyweb/static/{js,css,media} 不能在这里排除：
+# 它们在 git 里只有 .gitkeep，是 post-web-build.js 的拷贝目标，**目录必须存在**，
+# 整个排除会让 copyFileSync 报 ENOENT。改由 Dockerfile 在构建前清空内容。）
+web-build
+
+# 版本库与本地环境
+.git
+.github
+.env
+.env.local
+.env.production
+
+# 原生工程，web 构建用不到
+ios
+android
+.expo
+
+# 杂项
+*.log
+.DS_Store
+coverage
