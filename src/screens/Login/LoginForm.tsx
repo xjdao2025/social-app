@@ -149,8 +149,6 @@ export const LoginForm = ({
       LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
       setIsProcessing(false)
 
-      if (e === ALIYUN_CAPTCHA_ERROR.USER_CANCELED) return
-
       if (
         e instanceof ComAtprotoServerCreateSession.AuthFactorTokenRequiredError
       ) {

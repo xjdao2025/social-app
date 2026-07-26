@@ -136,11 +136,11 @@ declare namespace APIDao {
 
     loginType: WebEndpointsUserLoginType
 
-    /** SceneId */
-    sceneId: string
+    /** SceneId —— 阿里云验证码已移除，服务端不校验，保留为可选仅为兼容旧客户端 */
+    sceneId?: string
 
-    /** CaptchaVerifyCode */
-    captchaVerifyParam: string
+    /** CaptchaVerifyCode —— 同上，可选 */
+    captchaVerifyParam?: string
   }
 
   /** POST /user/login */
@@ -196,11 +196,11 @@ declare namespace APIDao {
     /** 验证码 */
     verifyCode: string
 
-    /** SceneId */
-    sceneId: string
+    /** SceneId —— 阿里云验证码已移除，服务端不校验，保留为可选仅为兼容旧客户端 */
+    sceneId?: string
 
-    /** CaptchaVerifyCode */
-    captchaVerifyParam: string
+    /** CaptchaVerifyCode —— 同上，可选 */
+    captchaVerifyParam?: string
   }
 
   /** POST /user/register */
