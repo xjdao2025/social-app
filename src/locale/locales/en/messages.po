@@ -9786,3 +9786,27 @@ msgstr ""
 #: src/components/verification/VerificationsDialog.tsx:65
 msgid "Your verifications"
 msgstr ""
+
+#: src/screens/Applications/index.tsx:37
+msgid "稻米互助兑换（试点）"
+msgstr "Rice exchange (pilot)"
+
+#: src/screens/Applications/index.tsx:41
+msgid "用稻米兑换在地物产，按农人设定的比例查看积分抵扣与运费分摊。"
+msgstr "Exchange rice points for local goods and see the points and shipping split set by each farmer."
+
+#: src/screens/Applications/index.tsx:23
+msgid "进入正式集市"
+msgstr "Open the marketplace"
+
+#: src/screens/Applications/index.tsx:24
+msgid "进入演练集市"
+msgstr "Open the practice marketplace"
+
+#: src/screens/Applications/index.tsx:63
+msgid "演练集市首次登录赠送 500 演练稻米，无需真实付款。"
+msgstr "Get 500 practice rice points on first sign-in. No real payment is needed."
+
+#: src/view/shell/desktop/LeftNav.tsx:691
+msgid "应用"
+msgstr "Applications"

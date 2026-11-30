@@ -35,6 +35,7 @@ import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {NavSignupCard} from '#/view/shell/NavSignupCard'
 import {atoms as a, tokens, useLayoutBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import MenuAppSvg from '#/components/DAO/menu.app'
 import MenuHallSvg from '#/components/DAO/menu.hall'
 import MenuNotificationsSvg from '#/components/DAO/menu.notifications'
 import MenuSearchSvg from '#/components/DAO/menu.search'
@@ -682,6 +683,12 @@ export function DesktopLeftNav() {
               />
             }
             label="乡建厅"
+          />
+          <NavItem
+            href="/applications"
+            icon={<MenuAppSvg size={NAV_ICON_WIDTH} />}
+            iconFilled={<MenuAppSvg size={NAV_ICON_WIDTH} active />}
+            label={_(msg`应用`)}
           />
           {/* <ChatNavItem /> */}
           {/* <NavItem

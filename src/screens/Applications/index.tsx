@@ -1,20 +1,78 @@
 import React from 'react'
 import {Pressable, View} from 'react-native'
 import {Image} from 'expo-image'
-import {Trans} from '@lingui/macro'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
 import {useRequest} from 'ahooks'
 
 import {extractAssetUrl} from '#/lib/extractAssetUrl'
 import {HomeHeaderLayoutMobile} from '#/view/com/home/HomeHeaderLayoutMobile'
-import {atoms as a} from '#/alf'
+import {atoms as a, useTheme} from '#/alf'
+import {ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
+import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import server from '#/server'
 
-export default function ApplicationsScreen() {
-  const {data: apps} = useRequest(async () => server.dao('POST /app/list'))
+const RICE_EXCHANGE_URL = 'https://rice.airesearchs.com'
+const RICE_EXCHANGE_SANDBOX_URL = `${RICE_EXCHANGE_URL}/sandbox.html`
 
-  const hasApp = Array.isArray(apps) && apps.length > 0
+function RiceExchangePilot() {
+  const {_} = useLingui()
+  const t = useTheme()
+  const marketLabel = _(msg`进入正式集市`)
+  const sandboxLabel = _(msg`进入演练集市`)
+
+  return (
+    <View
+      style={[
+        a.p_md,
+        a.gap_sm,
+        a.rounded_md,
+        a.border,
+        t.atoms.bg,
+        t.atoms.border_contrast_low,
+      ]}>
+      <Text style={[a.text_lg, a.font_bold]}>
+        <Trans>稻米互助兑换（试点）</Trans>
+      </Text>
+      <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
+        <Trans>
+          用稻米兑换在地物产，按农人设定的比例查看积分抵扣与运费分摊。
+        </Trans>
+      </Text>
+      <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
+        <Link
+          label={marketLabel}
+          to={RICE_EXCHANGE_URL}
+          size="small"
+          variant="solid"
+          color="primary">
+          <ButtonText>{marketLabel}</ButtonText>
+        </Link>
+        <Link
+          label={sandboxLabel}
+          to={RICE_EXCHANGE_SANDBOX_URL}
+          size="small"
+          variant="outline"
+          color="secondary">
+          <ButtonText>{sandboxLabel}</ButtonText>
+        </Link>
+      </View>
+      <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
+        <Trans>演练集市首次登录赠送 500 演练稻米，无需真实付款。</Trans>
+      </Text>
+    </View>
+  )
+}
+
+export default function ApplicationsScreen() {
+  const {data} = useRequest(async () => server.dao('POST /app/list'))
+  const apps = Array.isArray(data) ? data : []
+  const hasRiceExchange = apps.some(app => {
+    const link = app.link?.replace(/\/$/, '')
+    return link === RICE_EXCHANGE_URL || link === RICE_EXCHANGE_SANDBOX_URL
+  })
 
   return (
     <Layout.Screen testID="ApplicationsScreen">
@@ -28,7 +86,8 @@ export default function ApplicationsScreen() {
             gap: 24,
             paddingBottom: 58 + 12,
           }}>
-          {apps?.map(app => {
+          {!hasRiceExchange && <RiceExchangePilot />}
+          {apps.map(app => {
             return (
               <View
                 key={app.appId}
@@ -73,23 +132,6 @@ export default function ApplicationsScreen() {
             )
           })}
         </View>
-
-        {!hasApp && (
-          <View
-            style={[
-              a.flex_col,
-              a.justify_center,
-              a.align_center,
-              {paddingTop: '40vh', gap: 14},
-            ]}>
-            <Image
-              accessibilityIgnoresInvertColors
-              style={{width: 100, height: 100}}
-              source={require('#/assets/in-process.svg')}
-            />
-            <Text style={[a.text_sm, {color: '#42576C'}]}>敬请期待</Text>
-          </View>
-        )}
       </Layout.Center>
     </Layout.Screen>
   )
